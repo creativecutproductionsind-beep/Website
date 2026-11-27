@@ -12,6 +12,7 @@ const DB_PATH = IS_VERCEL ? path.join('/tmp', 'db.json') : SEED_DB_PATH;
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
 
 // Safe Database Helpers
@@ -613,13 +614,19 @@ app.get('/api/admin/export-csv', (req, res) => {
 // Fallback to index.html or admin.html
 app.use((req, res) => {
   if (req.path === '/admin') {
-    return res.sendFile(path.join(__dirname, 'admin.html'));
+    const adminPath = fs.existsSync(path.join(__dirname, 'public', 'admin.html'))
+      ? path.join(__dirname, 'public', 'admin.html')
+      : path.join(__dirname, 'admin.html');
+    return res.sendFile(adminPath);
   }
   // Prevent returning HTML when a static asset file is missing
   if (req.path.includes('.')) {
     return res.status(404).send('Not Found');
   }
-  res.sendFile(path.join(__dirname, 'index.html'));
+  const indexPath = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
+    ? path.join(__dirname, 'public', 'index.html')
+    : path.join(__dirname, 'index.html');
+  res.sendFile(indexPath);
 });
 
 if (require.main === module) {

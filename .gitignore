@@ -13,3 +13,4 @@ assets/videos/
 *.log
 .DS_Store
 Thumbs.db
+push-to-github.bat
