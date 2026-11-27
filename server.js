@@ -619,8 +619,17 @@ app.use((req, res) => {
       : path.join(__dirname, 'admin.html');
     return res.sendFile(adminPath);
   }
-  // Prevent returning HTML when a static asset file is missing
+  // If requesting a static file, attempt to send it from public/ or root
   if (req.path.includes('.')) {
+    const cleanPath = req.path.replace(/^\//, '');
+    const candidatePath = path.join(__dirname, 'public', cleanPath);
+    if (fs.existsSync(candidatePath)) {
+      return res.sendFile(candidatePath);
+    }
+    const rootCandidate = path.join(__dirname, cleanPath);
+    if (fs.existsSync(rootCandidate)) {
+      return res.sendFile(rootCandidate);
+    }
     return res.status(404).send('Not Found');
   }
   const indexPath = fs.existsSync(path.join(__dirname, 'public', 'index.html'))

@@ -1,17 +1,17 @@
 {
   "analytics": {
-    "totalVisits": 2,
+    "totalVisits": 3,
     "uniqueVisitors": 1,
     "visitorIds": [
       "vis_kr25qt0mimwz14tkw"
     ],
-    "totalVideoPlays": 0,
+    "totalVideoPlays": 2,
     "videoViews": {
       "vid-1": {
         "id": "vid-1",
         "title": "The Royal Entrance & Celebration",
         "type": "film",
-        "plays": 0
+        "plays": 1
       },
       "vid-2": {
         "id": "vid-2",
@@ -23,7 +23,7 @@
         "id": "vid-3",
         "title": "Udaipur Lakeside Love & Street Laughter",
         "type": "reel",
-        "plays": 0
+        "plays": 1
       },
       "vid-4": {
         "id": "vid-4",
@@ -41,11 +41,11 @@
     "sectionInteractions": {
       "hero": {
         "name": "Hero Section & Teaser",
-        "count": 2
+        "count": 4
       },
       "films": {
         "name": "The Cinema Showcase & Reels",
-        "count": 1
+        "count": 4
       },
       "gallery": {
         "name": "Curated Photo Gallery & Lightbox",
@@ -82,9 +82,9 @@
     },
     "dailyLogs": {
       "2026-11-27": {
-        "visits": 2,
-        "videoPlays": 0,
-        "interactions": 5,
+        "visits": 3,
+        "videoPlays": 2,
+        "interactions": 10,
         "leads": 2
       }
     }
