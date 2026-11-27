@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Creative Cut Media</title>
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/luxury-theme.css">
+
+  <style>
+    body {
+      background: #04080F;
+      color: #F8FAFC;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Admin Top Header */
+    .admin-header {
+      background: rgba(12, 22, 36, 0.95);
+      border-bottom: 1px solid rgba(245, 138, 56, 0.25);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+    }
+
+    .admin-nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin-inline: auto;
+    }
+
+    .admin-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-badge-pill {
+      background: rgba(245, 138, 56, 0.15);
+      border: 1px solid var(--border-brand);
+      color: var(--brand-amber);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* KPI Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      position: relative;
+      transition: var(--transition-smooth);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-brand);
+      transform: translateY(-3px);
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 138, 56, 0.12);
+      color: var(--brand-amber);
+    }
+
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-subtext {
+      font-size: 0.8rem;
+      color: var(--brand-gold);
+    }
+
+    /* Grid Layout for Analytics Breakdown */
+    .analytics-double-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .dashboard-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Interactivity Bar Chart */
+    .interactive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .interactive-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--cinema-gradient-warm);
+      border-radius: var(--radius-full);
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Video Plays List */
+    .video-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .video-stat-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Leads & Appointments Table */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    .leads-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .leads-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .leads-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .leads-table tr:hover td {
+      background: rgba(245, 138, 56, 0.04);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-badge.new {
+      background: rgba(245, 138, 56, 0.2);
+      color: var(--brand-amber);
+      border: 1px solid var(--brand-amber);
+    }
+
+    .status-badge.confirmed {
+      background: rgba(37, 211, 102, 0.2);
+      color: #25D366;
+      border: 1px solid #25D366;
+    }
+
+    .status-badge.contacted {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--brand-cyan);
+      border: 1px solid var(--brand-cyan);
+    }
+
+    .status-badge.archived {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+    }
+
+    .btn-action-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #25D366;
+      color: #000;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-action-wa:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-action-del {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-action-del:hover {
+      border-color: #EF4444;
+      color: #EF4444;
+    }
+
+    /* Lock Screen Overlay */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: #04080F;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lock-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-brand);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+    }
+
+    .lock-logo {
+      width: 64px;
+      height: 64px;
+      margin-inline: auto;
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      filter: drop-shadow(0 4px 15px rgba(245, 138, 56, 0.4));
+    }
+
+    .pin-input {
+      letter-spacing: 0.3em;
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Code block for Google Apps Script */
+    .script-box {
+      background: #02060D;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--brand-cyan);
+      max-height: 180px;
+      overflow-y: auto;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .analytics-double-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Secure PIN Lock Screen -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <img src="assets/brand/creative_cut_media_logo.png" alt="Creative Cut Media" class="lock-logo">
+      <h2 class="font-serif" style="font-size: 1.7rem; margin-bottom: 0.4rem; color: #fff;">Creative Cut Media</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.8rem;">
+        Studio Executive & Analytics Portal
+      </p>
+
+      <form id="pin-login-form">
+        <label for="admin-pin" style="display: block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brand-amber); margin-bottom: 0.6rem; font-weight: 600;">
+          Enter 4-Digit Security PIN
+        </label>
+        <input type="password" id="admin-pin" class="form-input pin-input" maxlength="8" placeholder="••••" required autofocus autocomplete="current-password">
+        
+        <div id="pin-error-msg" style="display: none; color: #EF4444; font-size: 0.82rem; margin-top: 0.75rem;">
+          Invalid Security PIN. Default is 2026.
+        </div>
+
+        <button type="submit" id="unlock-btn" class="form-submit-btn" style="margin-top: 1.5rem;">
+          <span>Unlock Portal</span>
+          <i data-lucide="lock" style="width: 18px; height: 18px;"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Authenticated Admin Interface -->
+  <div id="admin-app" style="display: none; flex: 1; flex-direction: column;">
+    <!-- Top Admin Bar -->
+    <header class="admin-header">
+      <div class="admin-nav-wrap">
+        <div class="admin-title-badge">
+          <img src="assets/brand/creative_cut_media_logo.png" alt="Logo" style="width: 38px; height: 38px;">
+          <div>
+            <div style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; line-height: 1;">
+              Creative Cut Media
+            </div>
+            <span style="font-size: 0.68rem; letter-spacing: 0.15em; color: var(--brand-amber); text-transform: uppercase;">
+              Management & Analytics
+            </span>
+          </div>
+          <span class="admin-badge-pill">Live Dashboard</span>
+        </div>
+
+        <div class="admin-actions">
+          <a href="/" target="_blank" class="btn-outline" style="padding: 0.45rem 1rem; font-size: 0.8rem;">
+            <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+            <span>View Website</span>
+          </a>
+          <button type="button" class="btn-outline" onclick="openSheetsSettingsModal()" style="padding: 0.45rem 1rem; font-size: 0.8rem; border-color: #38BDF8; color: #38BDF8;">
+            <i data-lucide="sheet" style="width: 14px; height: 14px;"></i>
+            <span>Google Sheets Sync</span>
+          </button>
+          <a href="/api/admin/export-csv" class="btn-primary" style="padding: 0.45rem 1.1rem; font-size: 0.8rem;">
+            <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+            <span>Export CSV</span>
+          </a>
+          <button type="button" class="btn-outline" onclick="logoutAdmin()" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;">
+            <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main style="max-width: 1400px; width: 100%; margin-inline: auto; padding: 2rem 1.5rem; flex: 1;">
+      
+      <!-- Top Analytics KPI Grid -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Visits</span>
+            <div class="kpi-icon"><i data-lucide="eye" style="width: 18px; height: 18px;"></i></div>
+          </div>
+          <div class="kpi-val" id="stat-total-visits">0</div>
+          <div class="kpi-subtext" id="stat-unique-visitors">0 Unique Visitors</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Video Plays</span>
+            <div class="kpi-icon" style="color: var(--brand-magenta); background: rgba(216, 34, 100, 0.15);">
+              <i data-lucide="film" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <div class="kpi-val" id="stat-video-plays">0</div>
+          <div class="kpi-subtext" id="stat-top-video">Across 16:9 Films & 9:16 Reels</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Most Interactive Page</span>
+            <div class="kpi-icon" style="color: var(--brand-cyan); background: rgba(56, 189, 248, 0.15);">
+              <i data-lucide="zap" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <div class="kpi-val" style="font-size: 1.4rem; min-height: 44px; display: flex; align-items: center;" id="stat-most-interactive">
+            Calculating...
+          </div>
+          <div class="kpi-subtext" id="stat-interaction-pct">Ranked by client actions</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Client Appointments</span>
+            <div class="kpi-icon" style="color: #25D366; background: rgba(37, 211, 102, 0.15);">
+              <i data-lucide="calendar-check" style="width: 18px; height: 18px;"></i>
+            </div>
+          </div>
+          <div class="kpi-val" id="stat-appointments-count">0</div>
+          <div class="kpi-subtext" id="stat-sheets-sync-status">Google Sheets: Ready</div>
+        </div>
+      </section>
+
+      <!-- Section Interactivity & Video Plays Breakdown -->
+      <div class="analytics-double-grid">
+        <!-- Section Interactivity Leaderboard -->
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <i data-lucide="activity" style="color: var(--brand-amber); width: 20px; height: 20px;"></i>
+              <span>Section Interactivity Leaderboard</span>
+            </h3>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Real-time engagement telemetry</span>
+          </div>
+
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Shows which pages and features prospective couples spend the most time exploring and clicking.
+          </p>
+
+          <div class="interactive-list" id="interactivity-bars-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Video & Reel Viewership Breakdown -->
+        <div class="dashboard-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">
+              <i data-lucide="play-circle" style="color: var(--brand-magenta); width: 20px; height: 20px;"></i>
+              <span>Video & Reel Watch Counts</span>
+            </h3>
+            <span style="font-size: 0.78rem; color: var(--text-muted);" id="video-plays-total-badge">0 plays</span>
+          </div>
+
+          <div id="video-views-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointments & Inquiries Lead Table -->
+      <div class="dashboard-panel">
+        <div class="panel-header" style="flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 class="panel-title">
+              <i data-lucide="inbox" style="color: #25D366; width: 20px; height: 20px;"></i>
+              <span>Client Appointments & Booking Requests</span>
+            </h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+              Live submissions from prospective couples. Zero mock data.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button type="button" class="btn-outline" onclick="loadDashboardData()" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;">
+              <i data-lucide="refresh-cw" style="width: 14px; height: 14px;"></i>
+              <span>Refresh</span>
+            </button>
+            <a href="/api/admin/export-csv" class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.8rem; border-color: #25D366; color: #25D366;">
+              <i data-lucide="file-spreadsheet" style="width: 14px; height: 14px;"></i>
+              <span>Download Sheet CSV</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Couple Names</th>
+                <th>Phone / WhatsApp</th>
+                <th>Wedding Date</th>
+                <th>City & Venue</th>
+                <th>Consultation Mode</th>
+                <th>Preferred Slot</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body">
+              <!-- Dynamically populated from actual submissions -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="empty-leads-notice" style="display: none; padding: 3rem 1rem; text-align: center; color: var(--text-muted);">
+          <i data-lucide="calendar" style="width: 40px; height: 40px; margin-inline: auto; margin-bottom: 0.75rem; opacity: 0.4;"></i>
+          <p style="font-size: 0.95rem;">No appointments submitted yet. Live submissions will appear here instantly.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Google Sheets Integration Dialog Modal -->
+  <dialog id="sheets-modal" aria-labelledby="sheets-modal-title">
+    <div class="modal-content-box" style="padding: 2.2rem; max-width: 680px;">
+      <button type="button" class="modal-close-btn" onclick="closeSheetsSettingsModal()" aria-label="Close dialog">
+        <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+      </button>
+
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem;">
+        <div style="width: 44px; height: 44px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); color: #38BDF8; display: flex; align-items: center; justify-content: center;">
+          <i data-lucide="sheet" style="width: 24px; height: 24px;"></i>
+        </div>
+        <div>
+          <h3 id="sheets-modal-title" class="font-serif" style="font-size: 1.4rem; color: #fff;">Google Sheets Synchronization</h3>
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">Direct webhook connector for real-time spreadsheet updates</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <label for="webhook-url-input" class="form-label">Google Sheets Webhook / Apps Script Web App URL</label>
+        <input type="url" id="webhook-url-input" class="form-input" placeholder="https://script.google.com/macros/s/.../exec">
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem;">
+          Every time a client submits an appointment or inquiry, this backend automatically appends a new row to your sheet.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-bottom: 1.8rem;">
+        <button type="button" class="btn-primary" onclick="saveSheetsWebhook()" style="padding: 0.65rem 1.4rem; font-size: 0.85rem;">
+          <i data-lucide="save" style="width: 15px; height: 15px;"></i>
+          <span>Save Webhook URL</span>
+        </button>
+        <button type="button" class="btn-outline" onclick="testSheetsConnection()" style="padding: 0.65rem 1.2rem; font-size: 0.85rem; border-color: var(--brand-cyan); color: var(--brand-cyan);">
+          <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+          <span>Send Test Ping</span>
+        </button>
+      </div>
+
+      <div id="sheets-test-feedback" style="display: none; padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.85rem;"></div>
+
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem;">
+        <h4 style="font-size: 0.9rem; color: var(--brand-gold); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="code" style="width: 16px; height: 16px;"></i>
+          <span>30-Second Google Apps Script Template</span>
+        </h4>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+          In your Google Sheet, click <strong>Extensions ➔ Apps Script</strong>, replace any code with the script below, click <strong>Deploy ➔ New Deployment ➔ Web App (Access: Anyone)</strong>, and paste the URL above:
+        </p>
+        <div class="script-box">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp || new Date(),
+    data.type || "APPOINTMENT",
+    data.id || "",
+    data.name || "",
+    data.phone || "",
+    data.email || "",
+    data.eventDate || "",
+    data.cityVenue || "",
+    data.consultationMode || data.preferredPackage || "",
+    data.timeSlot || "",
+    data.notes || ""
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Admin Dashboard Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      lucide.createIcons();
+    });
+
+    function checkAuth() {
+      const token = sessionStorage.getItem('ccm_admin_token');
+      const lockScreen = document.getElementById('lock-screen');
+      const app = document.getElementById('admin-app');
+
+      if (token) {
+        lockScreen.style.display = 'none';
+        app.style.display = 'flex';
+        loadDashboardData();
+      } else {
+        lockScreen.style.display = 'flex';
+        app.style.display = 'none';
+      }
+    }
+
+    document.getElementById('pin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin').value.trim();
+      const errBox = document.getElementById('pin-error-msg');
+      const unlockBtn = document.getElementById('unlock-btn');
+
+      unlockBtn.disabled = true;
+      try {
+        const resp = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin })
+        });
+        const data = await resp.json();
+        unlockBtn.disabled = false;
+
+        if (data.success) {
+          sessionStorage.setItem('ccm_admin_token', data.token);
+          errBox.style.display = 'none';
+          checkAuth();
+        } else {
+          errBox.textContent = data.error || "Incorrect PIN";
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        unlockBtn.disabled = false;
+        errBox.textContent = "Server unreachable. Ensure node server.js is running.";
+        errBox.style.display = 'block';
+      }
+    });
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('ccm_admin_token');
+      location.reload();
+    }
+
+    async function loadDashboardData() {
+      try {
+        const resp = await fetch('/api/admin/dashboard');
+        const data = await resp.json();
+
+        // 1. KPI Cards
+        document.getElementById('stat-total-visits').textContent = data.stats.totalVisits.toLocaleString();
+        document.getElementById('stat-unique-visitors').textContent = `${data.stats.uniqueVisitors.toLocaleString()} Unique Visitors`;
+        document.getElementById('stat-video-plays').textContent = data.stats.totalVideoPlays.toLocaleString();
+
+        const topVid = (data.videoPopularity || [])[0];
+        document.getElementById('stat-top-video').textContent = topVid && topVid.plays > 0
+          ? `Top: ${topVid.title.slice(0, 24)}... (${topVid.plays} plays)`
+          : "Across 16:9 Films & 9:16 Reels";
+
+        // Most interactive page
+        const mostInt = data.stats.mostInteractiveSection;
+        document.getElementById('stat-most-interactive').textContent = mostInt.name;
+        document.getElementById('stat-interaction-pct').textContent = mostInt.count > 0 
+          ? `${mostInt.count} actions (${mostInt.percentage}% of all interactions)`
+          : "Ranked by client actions";
+
+        document.getElementById('stat-appointments-count').textContent = data.stats.totalAppointments.toLocaleString();
+        document.getElementById('stat-sheets-sync-status').textContent = `Google Sheets: ${data.settings.lastSyncStatus}`;
+
+        // 2. Interactivity Progress Bars
+        const interContainer = document.getElementById('interactivity-bars-container');
+        if (interContainer) {
+          if (!data.sectionRankings || data.sectionRankings.length === 0 || data.stats.totalInteractions === 0) {
+            interContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">No user interaction signals logged yet. When visitors click collections, estimator, videos, or lightbox, live rankings appear here.</p>`;
+          } else {
+            interContainer.innerHTML = data.sectionRankings.map(sec => `
+              <div class="interactive-item">
+                <div class="item-label-row">
+                  <span style="font-weight:600; color:#fff;">${sec.name}</span>
+                  <span style="color:var(--brand-amber);">${sec.count} actions (${sec.percentage}%)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: ${Math.max(sec.percentage, 3)}%;"></div>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        // 3. Video Viewership Table
+        const vidContainer = document.getElementById('video-views-container');
+        if (vidContainer) {
+          document.getElementById('video-plays-total-badge').textContent = `${data.stats.totalVideoPlays} total plays`;
+          const vids = data.videoPopularity || [];
+          if (vids.length === 0) {
+            vidContainer.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">No video play events recorded yet.</p>`;
+          } else {
+            vidContainer.innerHTML = vids.map(v => `
+              <div class="video-stat-row">
+                <div>
+                  <div style="font-weight:500; font-size:0.9rem; color:#fff;">${v.title}</div>
+                  <span style="font-size:0.75rem; color:var(--brand-amber); text-transform:uppercase;">${v.type === 'film' ? '16:9 4K Film' : '9:16 Reel'}</span>
+                </div>
+                <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700; color:var(--brand-gold);">
+                  ${v.plays} <span style="font-size:0.75rem; font-family:var(--font-sans); color:var(--text-muted);">plays</span>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        // 4. Appointments Table
+        const tbody = document.getElementById('leads-table-body');
+        const emptyNotice = document.getElementById('empty-leads-notice');
+        const apts = data.appointments || [];
+
+        if (apts.length === 0) {
+          tbody.innerHTML = '';
+          emptyNotice.style.display = 'block';
+        } else {
+          emptyNotice.style.display = 'none';
+          tbody.innerHTML = apts.map(a => `
+            <tr>
+              <td style="font-family:monospace; font-weight:600; color:var(--brand-cyan);">${a.id}</td>
+              <td style="font-weight:600; color:#fff;">${escapeHtml(a.name)}</td>
+              <td>
+                <div>${escapeHtml(a.phone)}</div>
+                <a href="https://wa.me/${cleanPhone(a.phone)}?text=${encodeURIComponent(`Hello ${a.name}! This is Creative Cut Media regarding your wedding appointment request.`)}" target="_blank" class="btn-action-wa" style="margin-top:4px;">
+                  <i data-lucide="message-circle" style="width:12px; height:12px;"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </td>
+              <td>
+                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                  ${a.durationDays && a.durationDays > 1 ? `
+                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:12px; font-size:0.72rem; font-weight:700; background:rgba(245,138,56,0.18); color:var(--brand-gold); border:1px solid rgba(245,138,56,0.4);">
+                      <i data-lucide="layers" style="width:10px; height:10px;"></i>
+                      <span>${a.durationDays} Days</span>
+                    </span>
+                  ` : `
+                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:12px; font-size:0.72rem; font-weight:600; background:rgba(255,255,255,0.06); color:var(--text-secondary); border:1px solid var(--border-subtle);">
+                      <i data-lucide="calendar" style="width:10px; height:10px;"></i>
+                      <span>1 Day</span>
+                    </span>
+                  `}
+                  <span style="font-weight:600; color:#fff; font-size:0.85rem;">${escapeHtml(a.date)}</span>
+                </div>
+              </td>
+              <td>${escapeHtml(a.city)}</td>
+              <td>${escapeHtml(a.mode || 'Video Call')}</td>
+              <td>${escapeHtml(a.timeSlot || 'Afternoon')}</td>
+              <td>
+                <select class="form-select" style="padding:0.25rem 0.5rem; font-size:0.75rem; width:auto;" onchange="updateLeadStatus('${a.id}', this.value)">
+                  <option value="New" ${a.status === 'New' ? 'selected' : ''}>New</option>
+                  <option value="Contacted" ${a.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                  <option value="Confirmed" ${a.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                  <option value="Archived" ${a.status === 'Archived' ? 'selected' : ''}>Archived</option>
+                </select>
+              </td>
+              <td>
+                <button type="button" class="btn-action-del" onclick="deleteLead('${a.id}')" title="Delete record">
+                  <i data-lucide="trash-2" style="width:14px; height:14px;"></i>
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // Populate Webhook input if modal is opened
+        const webhookInput = document.getElementById('webhook-url-input');
+        if (webhookInput && data.settings.googleSheetsWebhookUrl) {
+          webhookInput.value = data.settings.googleSheetsWebhookUrl;
+        }
+
+        lucide.createIcons();
+      } catch (e) {
+        console.error('Failed to load dashboard:', e);
+      }
+    }
+
+    async function updateLeadStatus(id, status) {
+      try {
+        await fetch('/api/admin/appointment-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, status })
+        });
+        loadDashboardData();
+      } catch (err) {
+        alert("Failed to update status.");
+      }
+    }
+
+    async function deleteLead(id) {
+      if (!confirm(`Are you sure you want to delete lead ${id}?`)) return;
+      try {
+        await fetch(`/api/admin/appointment/${id}`, { method: 'DELETE' });
+        loadDashboardData();
+      } catch (err) {
+        alert("Failed to delete lead.");
+      }
+    }
+
+    // Google Sheets Modal
+    const sheetsModal = document.getElementById('sheets-modal');
+    function openSheetsSettingsModal() {
+      if (sheetsModal) sheetsModal.showModal();
+    }
+    function closeSheetsSettingsModal() {
+      if (sheetsModal && sheetsModal.open) sheetsModal.close();
+    }
+
+    async function saveSheetsWebhook() {
+      const url = document.getElementById('webhook-url-input').value.trim();
+      const fb = document.getElementById('sheets-test-feedback');
+      try {
+        const resp = await fetch('/api/admin/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ googleSheetsWebhookUrl: url })
+        });
+        const data = await resp.json();
+        if (data.success) {
+          fb.style.display = 'block';
+          fb.style.background = 'rgba(37, 211, 102, 0.15)';
+          fb.style.color = '#25D366';
+          fb.style.border = '1px solid #25D366';
+          fb.textContent = "Google Sheets Webhook URL saved successfully!";
+          loadDashboardData();
+        }
+      } catch (e) {
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#EF4444';
+        fb.textContent = "Failed to save Webhook URL.";
+      }
+    }
+
+    async function testSheetsConnection() {
+      const url = document.getElementById('webhook-url-input').value.trim();
+      const fb = document.getElementById('sheets-test-feedback');
+      fb.style.display = 'block';
+      fb.style.background = 'rgba(56, 189, 248, 0.15)';
+      fb.style.color = '#38BDF8';
+      fb.style.border = '1px solid #38BDF8';
+      fb.textContent = "Sending test ping to Google Sheets...";
+
+      try {
+        const resp = await fetch('/api/admin/test-sheets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ webhookUrl: url })
+        });
+        const data = await resp.json();
+        if (data.success) {
+          fb.style.background = 'rgba(37, 211, 102, 0.15)';
+          fb.style.color = '#25D366';
+          fb.style.border = '1px solid #25D366';
+          fb.textContent = `Test Row Appended Successfully! HTTP status: ${data.statusCode}. Response: ${data.responseText}`;
+          loadDashboardData();
+        } else {
+          fb.style.background = 'rgba(239, 68, 68, 0.15)';
+          fb.style.color = '#EF4444';
+          fb.style.border = '1px solid #EF4444';
+          fb.textContent = `Connection Error: ${data.error}`;
+        }
+      } catch (err) {
+        fb.style.background = 'rgba(239, 68, 68, 0.15)';
+        fb.style.color = '#EF4444';
+        fb.textContent = `Network Error: ${err.message}`;
+      }
+    }
+
+    function cleanPhone(phone) {
+      return (phone || '').replace(/[^0-9]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Raw multi-gigabyte source archives (to stay well below GitHub's 100MB limit)
+*.zip
+drive-download-*.zip
+
+# Raw uncompressed raw footage captures (web optimized versions are in assets/web_media/)
+extracted_media/
+assets/videos/
+
+# Logs and environment
+*.log
+.DS_Store
+Thumbs.db

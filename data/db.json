@@ -1,0 +1,100 @@
+{
+  "analytics": {
+    "totalVisits": 1,
+    "uniqueVisitors": 1,
+    "visitorIds": [
+      "vis_kr25qt0mimwz14tkw"
+    ],
+    "totalVideoPlays": 0,
+    "videoViews": {
+      "vid-1": {
+        "id": "vid-1",
+        "title": "The Royal Entrance & Celebration",
+        "type": "film",
+        "plays": 0
+      },
+      "vid-2": {
+        "id": "vid-2",
+        "title": "Sangeet Beats & Family Euphoria",
+        "type": "film",
+        "plays": 0
+      },
+      "vid-3": {
+        "id": "vid-3",
+        "title": "Udaipur Lakeside Love & Street Laughter",
+        "type": "reel",
+        "plays": 0
+      },
+      "vid-4": {
+        "id": "vid-4",
+        "title": "Misty Windows & Whispered Promises",
+        "type": "reel",
+        "plays": 0
+      },
+      "vid-5": {
+        "id": "vid-5",
+        "title": "Golden Hour Heritage Sunset",
+        "type": "reel",
+        "plays": 0
+      }
+    },
+    "sectionInteractions": {
+      "hero": {
+        "name": "Hero Section & Teaser",
+        "count": 1
+      },
+      "films": {
+        "name": "The Cinema Showcase & Reels",
+        "count": 0
+      },
+      "gallery": {
+        "name": "Curated Photo Gallery & Lightbox",
+        "count": 0
+      },
+      "collections": {
+        "name": "Wedding Collections & Pricing",
+        "count": 0
+      },
+      "estimator": {
+        "name": "Bespoke Investment Estimator",
+        "count": 0
+      },
+      "experience": {
+        "name": "The Creative Process",
+        "count": 0
+      },
+      "testimonials": {
+        "name": "Reviews & Couple Stories",
+        "count": 0
+      },
+      "faqs": {
+        "name": "Frequently Asked Questions",
+        "count": 0
+      },
+      "appointment": {
+        "name": "Appointment Booking Form",
+        "count": 0
+      },
+      "contact": {
+        "name": "General Inquiry Form",
+        "count": 0
+      }
+    },
+    "dailyLogs": {
+      "2026-11-27": {
+        "visits": 1,
+        "videoPlays": 0,
+        "interactions": 1,
+        "leads": 2
+      }
+    }
+  },
+  "appointments": [],
+  "inquiries": [],
+  "settings": {
+    "googleSheetsWebhookUrl": "https://script.google.com/macros/s/AKfycbwE5M6BBJIpKv__Oli0UcSqxLEb0lI9Rsr9A_ITQtSr7sM0eck--e_gGCF-Kz0x1eLv/exec",
+    "adminPin": "2026",
+    "lastSyncTimestamp": "2026-11-27T13:26:10.642Z",
+    "lastSyncStatus": "Test Success (200)"
+  }
+}
