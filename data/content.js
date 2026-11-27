@@ -12,7 +12,7 @@ export const STUDIO_INFO = {
   phone: "+91 6375036989",
   phoneDisplay: "+91 63750 36989",
   whatsapp: "916375036989",
-  email: "weddings@creativecutmedia.com",
+  email: "hr.creativecut@gmail.com",
   instagram: "@creativecutmedia",
   logoUrl: "assets/brand/creative_cut_media_logo.png",
   location: "Udaipur & Mumbai • Available Worldwide"

@@ -68,4 +68,4 @@ The application will start at:
 ## 📄 License & Studio Rights
 
 © 2026 Creative Cut Media. All Rights Reserved.  
-Direct Inquiries: `weddings@creativecutmedia.com` | `+91 63750 36989`
+Direct Inquiries: `hr.creativecut@gmail.com` | `+91 63750 36989`
