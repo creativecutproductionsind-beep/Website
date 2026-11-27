@@ -794,6 +794,69 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+  align-items: start;
+}
+
+.films-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 2.25rem;
+}
+
+.reels-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 2rem;
+}
+
+.films-category-block {
+  margin-bottom: 3.5rem;
+}
+
+.films-category-block:last-child {
+  margin-bottom: 0;
+}
+
+.films-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.films-category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-amber);
+  background: rgba(245, 138, 56, 0.1);
+  border: 1px solid rgba(245, 138, 56, 0.3);
+  border-radius: var(--radius-full);
+}
+
+.category-heading {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.category-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 .video-card {
@@ -804,6 +867,25 @@ body {
   border: 1px solid var(--border-subtle);
   cursor: pointer;
   transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  align-self: start;
+}
+
+.video-card.card-16-9 {
+  height: fit-content;
+  align-self: start;
+}
+
+.video-card.card-16-9 .video-info {
+  padding: 1.15rem 1.4rem;
+  flex-grow: 0;
+}
+
+.video-card.card-9-16 {
+  height: fit-content;
+  align-self: start;
 }
 
 .video-card:hover {
@@ -1724,8 +1806,10 @@ dialog::backdrop {
   .collections-grid,
   .testimonials-grid,
   .video-grid,
+  .films-grid,
+  .reels-grid,
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr) !important;
   }
   
   .collection-card.popular {
@@ -1754,6 +1838,8 @@ dialog::backdrop {
   .collections-grid,
   .testimonials-grid,
   .video-grid,
+  .films-grid,
+  .reels-grid,
   .gallery-grid,
   .roadmap-steps,
   .notes-container,

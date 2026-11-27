@@ -209,17 +209,11 @@ function renderImportantNotes() {
 /* ========================================================
    CINEMA SHOWCASE & REELS
    ======================================================== */
-function renderVideos(filter = 'all') {
-  const container = document.getElementById('video-grid');
-  if (!container) return;
-
-  const filtered = filter === 'all' 
-    ? FEATURED_VIDEOS 
-    : FEATURED_VIDEOS.filter(v => v.type === filter);
-
-  container.innerHTML = filtered.map(vid => `
-    <div class="video-card" onclick="openVideoTheater('${vid.id}')">
-      <div class="video-thumb-wrap ${vid.aspect === '16:9' ? 'aspect-16-9' : 'aspect-9-16'}">
+function renderVideoCard(vid) {
+  const isWidescreen = vid.aspect === '16:9';
+  return `
+    <div class="video-card ${isWidescreen ? 'card-16-9' : 'card-9-16'}" onclick="openVideoTheater('${vid.id}')">
+      <div class="video-thumb-wrap ${isWidescreen ? 'aspect-16-9' : 'aspect-9-16'}">
         <img src="${vid.posterSrc}" alt="${vid.title}" class="video-thumb" loading="lazy">
         <div class="video-play-overlay">
           <div class="play-icon-circle">
@@ -232,11 +226,57 @@ function renderVideos(filter = 'all') {
         <h4 class="video-title">${vid.title}</h4>
         <div class="video-meta">
           <span>${vid.duration}</span>
-          <span style="color: var(--brand-amber);">${vid.aspect === '16:9' ? '4K Film' : '9:16 Reel'}</span>
+          <span style="color: var(--brand-amber);">${isWidescreen ? '4K Cinema Film' : '9:16 Reel'}</span>
         </div>
       </div>
     </div>
-  `).join('');
+  `;
+}
+
+function renderVideos(filter = 'all') {
+  const container = document.getElementById('video-grid');
+  if (!container) return;
+
+  const films = FEATURED_VIDEOS.filter(v => v.type === 'film' || v.aspect === '16:9');
+  const reels = FEATURED_VIDEOS.filter(v => v.type === 'reel' || v.aspect === '9:16');
+
+  if (filter === 'film') {
+    container.className = 'video-grid films-grid';
+    container.innerHTML = films.map(renderVideoCard).join('');
+  } else if (filter === 'reel') {
+    container.className = 'video-grid reels-grid';
+    container.innerHTML = reels.map(renderVideoCard).join('');
+  } else {
+    // 'all': Show both sections cleanly separated so 16:9 widescreen films never stretch to 9:16 reel height
+    container.className = 'video-showcase-flow';
+    container.innerHTML = `
+      <div class="films-category-block">
+        <div class="films-category-header">
+          <div class="films-category-title-wrap">
+            <span class="category-pill"><i data-lucide="clapperboard" style="width: 14px; height: 14px;"></i> 4K Master Cinema</span>
+            <h3 class="category-heading">Cinematic Wedding Films</h3>
+          </div>
+          <span class="category-meta">Widescreen 16:9 Ultra HD</span>
+        </div>
+        <div class="video-grid films-grid">
+          ${films.map(renderVideoCard).join('')}
+        </div>
+      </div>
+
+      <div class="films-category-block" style="margin-top: 3.5rem;">
+        <div class="films-category-header">
+          <div class="films-category-title-wrap">
+            <span class="category-pill"><i data-lucide="smartphone" style="width: 14px; height: 14px;"></i> Mobile Cinema</span>
+            <h3 class="category-heading">Instagram Reels & Teasers</h3>
+          </div>
+          <span class="category-meta">Vertical 9:16 Format</span>
+        </div>
+        <div class="video-grid reels-grid">
+          ${reels.map(renderVideoCard).join('')}
+        </div>
+      </div>
+    `;
+  }
 
   lucide.createIcons();
 }
