@@ -164,26 +164,26 @@ export const FEATURED_VIDEOS = [
   {
     id: "vid-4",
     title: "Misty Windows & Whispered Promises",
-    type: "reel",
-    aspect: "9:16",
+    type: "film",
+    aspect: "16:9",
     couple: "Dev & Ishita",
     location: "Rainy Roadtrip",
-    duration: "Social Media Teaser",
+    duration: "Cinematic Film Highlight",
     videoSrc: "assets/web_media/videos/reel_monsoon_vibes.mp4",
     posterSrc: "assets/web_media/posters/poster_monsoon.jpg",
-    tags: ["Moody Teaser", "Vertical Reel", "Poetic Romance"]
+    tags: ["Moody Cinema", "Monsoon Romance", "4K Wedding Film"]
   },
   {
     id: "vid-5",
     title: "Golden Hour Heritage Sunset",
-    type: "reel",
-    aspect: "9:16",
+    type: "film",
+    aspect: "16:9",
     couple: "Arjun & Tara",
     location: "Sunset Point Haveli",
-    duration: "Highlight Reel",
+    duration: "Heritage Wedding Film",
     videoSrc: "assets/web_media/videos/reel_golden_hour.mp4",
     posterSrc: "assets/web_media/posters/poster_golden.jpg",
-    tags: ["Sunset Glow", "Haveli Architecture", "Stolen Glances"]
+    tags: ["Sunset Glow", "Haveli Architecture", "Cinematic Film"]
   }
 ];
 

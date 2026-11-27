@@ -14,3 +14,4 @@ assets/videos/
 .DS_Store
 Thumbs.db
 push-to-github.bat
+.tmp/

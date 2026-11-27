@@ -5,7 +5,7 @@
     "visitorIds": [
       "vis_kr25qt0mimwz14tkw"
     ],
-    "totalVideoPlays": 2,
+    "totalVideoPlays": 4,
     "videoViews": {
       "vid-1": {
         "id": "vid-1",
@@ -29,13 +29,13 @@
         "id": "vid-4",
         "title": "Misty Windows & Whispered Promises",
         "type": "reel",
-        "plays": 0
+        "plays": 1
       },
       "vid-5": {
         "id": "vid-5",
         "title": "Golden Hour Heritage Sunset",
         "type": "reel",
-        "plays": 0
+        "plays": 1
       }
     },
     "sectionInteractions": {
@@ -45,23 +45,23 @@
       },
       "films": {
         "name": "The Cinema Showcase & Reels",
-        "count": 4
+        "count": 6
       },
       "gallery": {
         "name": "Curated Photo Gallery & Lightbox",
-        "count": 1
+        "count": 3
       },
       "collections": {
         "name": "Wedding Collections & Pricing",
-        "count": 1
+        "count": 2
       },
       "estimator": {
         "name": "Bespoke Investment Estimator",
-        "count": 0
+        "count": 25
       },
       "experience": {
         "name": "The Creative Process",
-        "count": 0
+        "count": 1
       },
       "testimonials": {
         "name": "Reviews & Couple Stories",
@@ -73,7 +73,7 @@
       },
       "appointment": {
         "name": "Appointment Booking Form",
-        "count": 0
+        "count": 1
       },
       "contact": {
         "name": "General Inquiry Form",
@@ -83,8 +83,8 @@
     "dailyLogs": {
       "2026-11-27": {
         "visits": 3,
-        "videoPlays": 2,
-        "interactions": 10,
+        "videoPlays": 4,
+        "interactions": 42,
         "leads": 2
       }
     }
