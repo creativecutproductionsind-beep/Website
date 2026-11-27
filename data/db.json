@@ -1,6 +1,6 @@
 {
   "analytics": {
-    "totalVisits": 1,
+    "totalVisits": 2,
     "uniqueVisitors": 1,
     "visitorIds": [
       "vis_kr25qt0mimwz14tkw"
@@ -41,19 +41,19 @@
     "sectionInteractions": {
       "hero": {
         "name": "Hero Section & Teaser",
-        "count": 1
+        "count": 2
       },
       "films": {
         "name": "The Cinema Showcase & Reels",
-        "count": 0
+        "count": 1
       },
       "gallery": {
         "name": "Curated Photo Gallery & Lightbox",
-        "count": 0
+        "count": 1
       },
       "collections": {
         "name": "Wedding Collections & Pricing",
-        "count": 0
+        "count": 1
       },
       "estimator": {
         "name": "Bespoke Investment Estimator",
@@ -82,9 +82,9 @@
     },
     "dailyLogs": {
       "2026-11-27": {
-        "visits": 1,
+        "visits": 2,
         "videoPlays": 0,
-        "interactions": 1,
+        "interactions": 5,
         "leads": 2
       }
     }
