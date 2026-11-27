@@ -5,7 +5,9 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DB_PATH = path.join(__dirname, 'data', 'db.json');
+const IS_VERCEL = !!(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const SEED_DB_PATH = path.join(__dirname, 'data', 'db.json');
+const DB_PATH = IS_VERCEL ? path.join('/tmp', 'db.json') : SEED_DB_PATH;
 
 // Middleware
 app.use(cors());
@@ -15,6 +17,13 @@ app.use(express.static(__dirname));
 // Safe Database Helpers
 function readDb() {
   try {
+    if (IS_VERCEL && !fs.existsSync(DB_PATH) && fs.existsSync(SEED_DB_PATH)) {
+      try {
+        fs.copyFileSync(SEED_DB_PATH, DB_PATH);
+      } catch (e) {
+        console.error('Could not copy seed db to /tmp:', e);
+      }
+    }
     if (!fs.existsSync(DB_PATH)) {
       const initialDb = {
         analytics: {
@@ -29,13 +38,13 @@ function readDb() {
         appointments: [],
         inquiries: [],
         settings: {
-          googleSheetsWebhookUrl: "",
+          googleSheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbwE5M6BBJIpKv__Oli0UcSqxLEb0lI9Rsr9A_ITQtSr7sM0eck--e_gGCF-Kz0x1eLv/exec",
           adminPin: "2026",
           lastSyncTimestamp: null,
-          lastSyncStatus: "Not Configured"
+          lastSyncStatus: "Ready"
         }
       };
-      fs.writeFileSync(DB_PATH, JSON.stringify(initialDb, null, 2), 'utf-8');
+      try { fs.writeFileSync(DB_PATH, JSON.stringify(initialDb, null, 2), 'utf-8'); } catch (e) {}
       return initialDb;
     }
     const raw = fs.readFileSync(DB_PATH, 'utf-8');
@@ -606,10 +615,18 @@ app.use((req, res) => {
   if (req.path === '/admin') {
     return res.sendFile(path.join(__dirname, 'admin.html'));
   }
+  // Prevent returning HTML when a static asset file is missing
+  if (req.path.includes('.')) {
+    return res.status(404).send('Not Found');
+  }
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Creative Cut Media Server running on http://localhost:${PORT}`);
-  console.log(`Admin Dashboard available at http://localhost:${PORT}/admin`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Creative Cut Media Server running on http://localhost:${PORT}`);
+    console.log(`Admin Dashboard available at http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;
