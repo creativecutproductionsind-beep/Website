@@ -297,6 +297,72 @@ export const GALLERY_ITEMS = [
     aspect: "vertical",
     desc: "Traditional Indian bridal portrait in rich royal purple and gold zari weave.",
     badge: "Heirloom Weave"
+  },
+  {
+    id: "photo-11",
+    title: "Golden Hour Sangeet Glow",
+    category: "candid",
+    couple: "Nikhil & Shreya",
+    location: "Indore Heritage Lawns",
+    src: "assets/gallery/VN20251125_124223_frame1.jpg",
+    aspect: "horizontal",
+    desc: "Warm evening lights illuminating heartfelt family embraces and joyful Sangeet laughter.",
+    badge: "Evening Magic"
+  },
+  {
+    id: "photo-12",
+    title: "Sacred Pheras & Firelight",
+    category: "ceremonies",
+    couple: "Siddharth & Kriti",
+    location: "Royal Palace Mandap",
+    src: "assets/gallery/VN20251125_125116_frame1.jpg",
+    aspect: "horizontal",
+    desc: "Sacred wedding vows framed by glowing ceremonial firelight and floral mandap drapes.",
+    badge: "Sacred Vows"
+  },
+  {
+    id: "photo-13",
+    title: "Royal Bridal Veil & Grace",
+    category: "portraits",
+    couple: "Devika & Harsh",
+    location: "Heritage Courtyard",
+    src: "assets/gallery/VN20251125_130331_frame4.jpg",
+    aspect: "horizontal",
+    desc: "Poised bridal portrait capturing intricate embroidery and serene pre-ceremony anticipation.",
+    badge: "Bridal Editorial"
+  },
+  {
+    id: "photo-14",
+    title: "Baraat Dhol & Celebrations",
+    category: "ceremonies",
+    couple: "Manav & Riya",
+    location: "Grand Courtyard Entry",
+    src: "assets/gallery/VN20251125_132852_frame2.jpg",
+    aspect: "horizontal",
+    desc: "High-energy Baraat procession bursting with confetti, dhol rhythms, and ecstatic dancing.",
+    badge: "Baraat Energy"
+  },
+  {
+    id: "photo-15",
+    title: "Intimate Sunset Embrace",
+    category: "prewedding",
+    couple: "Arjun & Tara",
+    location: "Sunset Point Haveli",
+    src: "assets/gallery/VN20251125_172331_frame4.jpg",
+    aspect: "horizontal",
+    desc: "Quiet golden-hour pre-wedding moment framed against timeless Rajasthani sandstone arches.",
+    badge: "Golden Hour"
+  },
+  {
+    id: "photo-16",
+    title: "Haldi Marigold Shower",
+    category: "candid",
+    couple: "Karan & Tanya",
+    location: "Poolside Pavilion",
+    src: "assets/gallery/VN20251125_132044_frame2.jpg",
+    aspect: "horizontal",
+    desc: "Vibrant marigold petals raining down amid spontaneous laughter during the morning Haldi.",
+    badge: "Haldi Joy"
   }
 ];
 
