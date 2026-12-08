@@ -1841,6 +1841,33 @@ dialog::backdrop {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 0 1.15rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 6.5rem 0 3.5rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
   .collections-grid,
   .testimonials-grid,
   .video-grid,
@@ -1852,7 +1879,37 @@ dialog::backdrop {
   .form-grid,
   .process-grid,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+
+  .collection-card {
+    padding: 2rem 1.35rem;
+  }
+
+  .collection-card.popular {
+    transform: none !important;
+    margin: 0.75rem 0;
+  }
+
+  .collection-card.popular:hover {
+    transform: none !important;
+  }
+
+  .media-tabs {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .estimator-card,
+  .booking-card,
+  .reviews-summary-bar {
+    padding: 1.35rem;
   }
 
   .form-group.full-width {
